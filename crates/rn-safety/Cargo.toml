@@ -1,0 +1,13 @@
+[package]
+name = "rn-safety"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rn-core.workspace = true
+rn-fs.workspace = true
+
+[dev-dependencies]
+rn-fs = { workspace = true, features = ["testing"] }

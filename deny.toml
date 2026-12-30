@@ -1,0 +1,49 @@
+# cargo-deny policy. Run:  cargo deny check
+
+[graph]
+targets = ["x86_64-pc-windows-msvc"]
+
+[advisories]
+version = 2
+yanked = "deny"
+
+[licenses]
+version = 2
+# Permissive licenses only.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "BSL-1.0",
+    "Unlicense",
+    "0BSD",
+    "Unicode-3.0",
+    # Fonts embedded by egui.
+    "OFL-1.1",
+    "Ubuntu-font-1.0",
+]
+private = { ignore = true }
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+# The program is offline by design: no networking or TLS stacks.
+deny = [
+    { crate = "reqwest" },
+    { crate = "hyper" },
+    { crate = "ureq" },
+    { crate = "curl" },
+    { crate = "isahc" },
+    { crate = "native-tls" },
+    { crate = "openssl" },
+    { crate = "rustls" },
+    { crate = "webbrowser" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

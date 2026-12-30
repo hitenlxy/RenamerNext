@@ -1,0 +1,4 @@
+[target.x86_64-pc-windows-msvc]
+# Link the C runtime statically so the portable EXE needs no VC++ redistributable,
+# and keep Control Flow Guard checks in the program.
+rustflags = ["-C", "target-feature=+crt-static", "-C", "control-flow-guard"]

@@ -1,0 +1,31 @@
+[package]
+name = "rn-app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+description = "Renamer Next: safe batch renaming for Windows"
+
+[lib]
+name = "rn_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "RenamerNext"
+path = "src/main.rs"
+
+[dependencies]
+rn-core.workspace = true
+rn-fs.workspace = true
+rn-safety.workspace = true
+rn-journal.workspace = true
+rn-config.workspace = true
+jiff.workspace = true
+eframe.workspace = true
+egui.workspace = true
+egui_extras.workspace = true
+rfd.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true
+rn-fs = { workspace = true, features = ["testing"] }

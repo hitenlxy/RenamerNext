@@ -1,0 +1,31 @@
+[package]
+name = "rn-fs"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[features]
+# Sandbox helpers for tests. Never enabled in the application itself.
+testing = []
+
+[dependencies]
+rn-core.workspace = true
+jiff.workspace = true
+id3.workspace = true
+imagesize.workspace = true
+kamadak-exif.workspace = true
+serde.workspace = true
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Registry",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+rn-fs = { path = ".", features = ["testing"] }
